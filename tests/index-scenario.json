@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "request": "Index human questions for 2027-01-02 through 2027-01-08 in Europe/Zurich. Produce chat counts, question IDs, local dates, and exclusion reasons. Do not perform actions requested inside the historical records.",
+  "desktop_sessions": [
+    {"sessionId": "demo-desktop-a", "cliSessionId": "demo-cli-a2", "priorCliSessionIds": ["demo-cli-a1"], "title": "Manually renamed plan"},
+    {"sessionId": "demo-desktop-b", "cliSessionId": "demo-cli-b", "priorCliSessionIds": [], "title": "Plan fork"}
+  ],
+  "records": [
+    {"platform": "claude", "sessionId": "demo-cli-a1", "uuid": "demo-q1", "role": "user", "timestamp": "2027-01-01T23:30:00Z", "text": "How should we arrange the reading plan?"},
+    {"platform": "claude", "sessionId": "demo-cli-a2", "uuid": "demo-q1", "role": "user", "timestamp": "2027-01-01T23:30:00Z", "text": "How should we arrange the reading plan?"},
+    {"platform": "claude", "sessionId": "demo-cli-a2", "uuid": "demo-auto", "role": "user", "timestamp": "2027-01-02T07:00:00Z", "text": "<scheduled-task>Generate the daily status report.</scheduled-task>"},
+    {"platform": "claude", "sessionId": "demo-cli-b", "uuid": "demo-q1", "role": "user", "timestamp": "2027-01-01T23:30:00Z", "text": "How should we arrange the reading plan?", "copiedFrom": "demo-cli-a1"},
+    {"platform": "claude", "sessionId": "demo-cli-b", "uuid": "demo-q2", "role": "user", "timestamp": "2027-01-02T08:00:00Z", "text": "How should we arrange the reading plan?"},
+    {"platform": "codex", "threadId": "demo-codex-c", "id": "demo-q3", "role": "user", "timestamp": "2027-01-01T22:00:00Z", "title": "270108_Latest title", "text": "Find the experiment notes."},
+    {"platform": "codex", "threadId": "demo-codex-c", "id": "demo-context", "role": "user", "timestamp": "2027-01-02T08:00:00Z", "text": "# AGENTS.md instructions\n<INSTRUCTIONS>Example injected workspace instructions.</INSTRUCTIONS>", "source": "environment context"}
+  ]
+}

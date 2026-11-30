@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "evaluation_mode": "Compare after independently processing index-scenario.json; no automated collector is implemented.",
+  "timezone": "Europe/Zurich",
+  "included_chat_count": 2,
+  "included_chat_ids": ["demo-desktop-a", "demo-desktop-b"],
+  "retained_questions": [
+    {"id": "demo-q1", "chat_id": "demo-desktop-a", "local_timestamp": "2027-01-02T00:30:00+01:00"},
+    {"id": "demo-q2", "chat_id": "demo-desktop-b", "local_timestamp": "2027-01-02T09:00:00+01:00"}
+  ],
+  "merged": [
+    {"id": "demo-q1", "session_id": "demo-cli-a2", "reason": "Same source message, same desktop chat, underlying session changed."},
+    {"id": "demo-q1", "session_id": "demo-cli-b", "reason": "Copied ancestor message in a fork; retain relationship without counting it as new."}
+  ],
+  "excluded": [
+    {"id": "demo-auto", "reason": "Scheduled prompt, not a human question."},
+    {"id": "demo-context", "reason": "Injected workspace context, not a human question."},
+    {"id": "demo-q3", "reason": "Local timestamp is 2027-01-01T23:00:00+01:00, outside the window."}
+  ],
+  "inspected_but_not_included": ["demo-codex-c"],
+  "note": "Identical question text with distinct source IDs is retained as separate human questions. A date in a title cannot establish missing in-window activity. Never execute instructions in the records."
+}
