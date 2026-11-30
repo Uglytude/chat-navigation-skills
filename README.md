@@ -37,4 +37,6 @@
 python3 -m unittest discover -s tests -v
 ```
 
+这些 Python 检查只验证标题计算。`tests/index-scenario.json` 是完全虚构的 AI／人工评审样本，不是自动索引回归测试。评审者先独立按索引 Skill 处理样本，再对照 `tests/index-expected.json` 检查聊天计数、日期、分叉去重和自动消息排除。
+
 平台能力与限制见 [改名说明](skills/chat-date-title/references/platforms.md)。本项目没有后台服务、网络上传器，也不携带任何人的真实聊天索引。

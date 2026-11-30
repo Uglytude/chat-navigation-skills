@@ -10,7 +10,7 @@ Make a chat easier to find with `YYMMDD_original topic`. The prefix means the da
 ## Read before changing
 
 1. Resolve the current chat's stable ID and read its actual title. Use the user/client timezone and date; do not silently substitute the shell host's date. If neither timezone nor location is known, clarify it.
-2. Preserve the topic exactly, including manual edits. Replace only a leading six-digit date plus underscore. If no prefix exists, prepend it. If already correct, do nothing.
+2. Preserve the topic exactly, including manual edits. Replace only a leading six-digit, valid `YYMMDD` calendar date plus underscore. An impossible date such as `202612_` is part of the topic, so prepend the new date without removing it. If already correct, do nothing.
 3. A genuinely untitled new chat can use a short topic from the first human request. An unavailable title is not an untitled chat: report the missing capability instead of guessing a replacement.
 4. Change only this chat, then read the title back. Other chats need a separate explicit request.
 

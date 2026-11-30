@@ -19,7 +19,16 @@ def calculate_title(current_title, *, timezone, on_date=None, new_topic=None):
         today = date.fromisoformat(on_date) if on_date else datetime.now(zone).date()
     except (ValueError, TypeError) as exc:
         raise ValueError("The date must be an ISO calendar date, such as 2027-01-02.") from exc
-    theme = re.sub(r"^[0-9]{6}_", "", current_title, count=1)
+    theme = current_title
+    prefix = re.match(r"^([0-9]{6})_", current_title)
+    if prefix:
+        digits = prefix.group(1)
+        try:
+            date(2000 + int(digits[:2]), int(digits[2:4]), int(digits[4:6]))
+        except ValueError:
+            pass  # A six-digit project number is part of the original topic.
+        else:
+            theme = current_title[7:]
     if not theme.strip():
         if not isinstance(new_topic, str) or not new_topic.strip():
             raise ValueError("An untitled chat needs a topic from its first human request.")

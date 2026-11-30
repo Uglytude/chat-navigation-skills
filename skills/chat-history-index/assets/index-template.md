@@ -2,6 +2,7 @@
 
 > Coverage: write the exact local dates, timezone, collection cutoff, and sources.
 > State how many actual chats and how many topic entries were included.
+> Included chats have at least one retained human question inside the local-date window. Report inspected but unlisted chats separately.
 > Private working document; do not publish with the reusable skill.
 
 ## Topics
@@ -22,3 +23,5 @@ For each chat include:
 ## Coverage and updates
 
 Record the sources inspected, missing or unresolved records, exclusions, deduplication decisions, and dated additions. Retain earlier records and stable display codes when updating.
+
+State the timestamp conversion used before assigning local dates, including how offset-less timestamps were resolved.

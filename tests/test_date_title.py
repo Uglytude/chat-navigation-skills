@@ -26,6 +26,18 @@ class DateTitleTests(unittest.TestCase):
         self.assertFalse(second["changed"])
         self.assertEqual(first["title"], second["title"])
 
+    def test_impossible_date_prefix_is_part_of_topic(self):
+        for title in ("202612_预算", "999999_编号", "000000_编号"):
+            with self.subTest(title=title):
+                result = module.calculate_title(title, timezone="UTC", on_date="2027-01-02")
+                self.assertEqual(result["title"], "270102_" + title)
+
+    def test_leap_day_prefix_validation(self):
+        valid = module.calculate_title("240229_主题", timezone="UTC", on_date="2027-01-02")
+        invalid = module.calculate_title("260229_主题", timezone="UTC", on_date="2027-01-02")
+        self.assertEqual(valid["title"], "270102_主题")
+        self.assertEqual(invalid["title"], "270102_260229_主题")
+
     def test_untitled_needs_a_real_topic(self):
         for title in ("", "  ", "270101_"):
             with self.subTest(title=title):
